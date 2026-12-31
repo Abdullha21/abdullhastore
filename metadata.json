@@ -1,0 +1,6 @@
+{
+  "name": "Abdullah Store — আব্দুল্লাহ স্টোর",
+  "description": "আব্দুল্লাহ স্টোর — আপনার পাড়ার বিশ্বস্ত মুদি দোকান। ১ কিমি এলাকায় মাত্র ৳২০ টাকায় হোম ডেলিভারি, বাংলা কিউআর ও মোবাইল পেমেন্ট এবং সম্পূর্ণ অ্যাডমিন প্যানেল।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage hero slider banner managed by admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "ctaText": { "type": "string", "maxLength": 60 },
+        "targetCategory": { "type": "string", "maxLength": 128 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "title", "imageUrl", "active", "order"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Grocery product category with image",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "order"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Grocery catalog item with price, discount, stock, and expiry date",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "expiryDate": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["id", "name", "categoryId", "price", "unit", "stock"]
+    },
+    "DiscountCoupon": {
+      "title": "DiscountCoupon",
+      "description": "Admin-created promo code discount",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["percent", "flat"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "active": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 240 }
+      },
+      "required": ["id", "code", "type", "value", "minOrder", "active"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Admin-configured payment methods including Bangla QR, bKash, Nagad, Bank, COD",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["bangla_qr", "bkash", "nagad", "bank", "cod"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "accountNumber": { "type": "string", "maxLength": 80 },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "instructions": { "type": "string", "maxLength": 500 },
+        "qrImageUrl": { "type": "string", "maxLength": 1000 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "type", "name", "active"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Admin-only supplier directory with contact details and notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "company": { "type": "string", "maxLength": 120 },
+        "products": { "type": "string", "maxLength": 300 },
+        "dueAmount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "phone"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer grocery order with phone, address, optional GPS map link, payment link and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "paymentLink": { "type": "string", "maxLength": 500 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "customerAddress": { "type": "string", "maxLength": 500 },
+        "total": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "paymentMethodType": { "type": "string", "enum": ["bangla_qr", "bkash", "nagad", "bank", "cod"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "delivering", "delivered", "cancelled"] }
+      },
+      "required": ["id", "customerName", "customerPhone", "customerAddress", "total", "status"]
+    },
+    "SupportChat": {
+      "title": "SupportChat",
+      "description": "Live customer support chat thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "lastMessage": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "customerName", "lastMessage", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/banners/{bannerId}": { "schema": "Banner", "description": "Homepage slider banners" },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Product categories with images" },
+    "/products/{productId}": { "schema": "Product", "description": "Store products with discount & expiry date" },
+    "/discounts/{discountId}": { "schema": "DiscountCoupon", "description": "Discount promo codes" },
+    "/paymentMethods/{methodId}": { "schema": "PaymentMethod", "description": "Bangla QR, bKash, Nagad, Bank, COD" },
+    "/suppliers/{supplierId}": { "schema": "Supplier", "description": "Admin-only supplier list" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Customer orders with GPS map link" },
+    "/settings/{settingId}": { "schema": "StoreSettings", "description": "Store delivery fee, hotline, info" },
+    "/supportChats/{chatId}": { "schema": "SupportChat", "description": "Live support chat threads" },
+    "/supportChats/{chatId}/messages/{messageId}": { "schema": "ChatMessage", "description": "Chat messages" }
+  }
+}
